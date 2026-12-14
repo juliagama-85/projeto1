@@ -1,0 +1,11 @@
+*{
+    box-sizing: border-box;
+}
+#conteiner{
+    margin-top: 50px;
+    display: flex;
+    border: 3px solid black;
+    
+}
+
+
