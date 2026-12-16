@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pratinho 085</title>
+    <style>
+        /* CONFIGURAÇÃO GERAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fffbea;
+            color: #333;
+        }
+
+        /* CABEÇALHO */
+        header {
+            background-color: #6a329f;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        /* CONTEÚDO PRINCIPAL (APENAS A CAIXA PRINCIPAL CENTRALIZADA) */
+        main {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        /* CARD PRINCIPAL */
+        .formulario {
+            background-color: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid #f4c430;
+        }
+
+        h2 {
+            color: #6a329f;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            color: #27864a;
+            margin: 18px 0 12px;
+        }
+
+        /* FORMULÁRIO */
+        form label {
+            display: block;
+            margin-top: 13px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input:not([type="radio"]):not([type="checkbox"]):not([type="range"]),
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            outline: none;
+            background-color: #fff;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #6a329f;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* OPÇÕES */
+        fieldset {
+            border: 1px solid #e4d4f2;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 15px;
+        }
+
+        legend {
+            color: #6a329f;
+            font-weight: bold;
+            padding: 0 5px;
+        }
+
+        fieldset label {
+            display: block;
+            font-weight: normal;
+            margin: 9px 0;
+            cursor: pointer;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            accent-color: #27864a;
+            margin-right: 5px;
+        }
+
+        /* RESUMO DO PREÇO */
+        #preco-previa {
+            background-color: #fff4bd;
+            color: #6a329f;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        /* BOTÕES */
+        button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        #btn-adicionar {
+            background-color: #27864a;
+            color: white;
+            font-weight: bold;
+        }
+
+        #btn-adicionar:hover {
+            background-color: #196536;
+        }
+
+        button[type="reset"] {
+            background-color: #f4c430;
+            color: #333;
+            margin-left: 8px;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        /* VALIDAÇÃO E MENSAGENS */
+        .erro {
+            border: 2px solid #c9184a !important;
+            background-color: #fff0f3 !important;
+        }
+
+        #mensagens {
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .mensagem-erro {
+            color: #9b0d38;
+            background-color: #ffe5ec;
+            border-left: 4px solid #c9184a;
+            padding: 8px 10px;
+            margin-bottom: 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .mensagem-sucesso {
+            color: #196536;
+            background-color: #e9f7ee;
+            border-left: 4px solid #27864a;
+            padding: 10px 12px;
+            margin-bottom: 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .pedido-card {
+            background-color: #fffbea;
+            border-left: 5px solid #27864a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .pedido-card h3 {
+            color: #6a329f;
+        }
+
+        .pedido-card p {
+            margin: 8px 0;
+        }
+
+        .observacao-pedido {
+            color: red;
+            font-weight: bold;
+        }
+
+        .btn-excluir {
+            background-color: #c9184a;
+            color: white;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 750px) {
+            main {
+                margin: 15px auto;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Pratinho 085</h1>
+    <p>Feito na medida da sua fome!</p>
+</header>
+
+<main>
+    <section class="formulario" aria-labelledby="titulo-novo-pedido">
+        <h2 id="titulo-novo-pedido">Novo pedido</h2>
+
+        <form id="form-pedido" novalidate>
+            <label for="nome">Nome do cliente *</label>
+            <input type="text" id="nome" name="nome">
+
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone">
+
+            <label for="lanche">PRATINHO *</label>
+            <select id="lanche" name="lanche">
+                <option value="" data-preco="0">Selecione...</option>
+                <option value="Pratinho P" data-preco="15">Pratinho P - R$ 15</option>
+                <option value="Pratinho M" data-preco="20">Pratinho M - R$ 20</option>
+                <option value="Pratinho G" data-preco="25">Pratinho G - R$ 25</option>
+                <option value="Pratinho GG" data-preco="30">Pratinho GG - R$ 30</option>
+            </select>
+
+            <label for="quantidade">Quantidade</label>
+            <input type="number" id="quantidade" name="quantidade" min="1" max="10" value="1">
+
+            <fieldset id="grupo-adicionais">
+                <legend>Adicionais</legend>
+                <label><input type="checkbox" name="adicional" value="Camarão" data-preco="7"> Camarão - R$ 7</label>
+                <label><input type="checkbox" name="adicional" value="Creme de galinha extra" data-preco="5"> Creme de galinha - R$ 5</label>
+                <label><input type="checkbox" name="adicional" value="Calabresa" data-preco="3"> Calabresa - R$ 3</label>
+                <label><input type="checkbox" name="adicional" value="Salada de maionese" data-preco="2"> Salada de Maionese - R$ 2</label>
+                <label><input type="checkbox" name="adicional" value="Salada Crua" data-preco="2"> Salada Crua - R$ 2</label>
+            </fieldset>
+
+            <h3>Bebidas</h3>
+
+            <label for="bebida">Escolha sua bebida:</label>
+            <select id="bebida" name="bebida">
+                <option value="Sem bebida" data-preco="0">Sem bebida</option>
+                <option value="Refrigerante lata" data-preco="6">Refrigerante lata - R$ 6,00</option>
+                <option value="Suco natural" data-preco="7">Suco natural - R$ 7,00</option>
+                <option value="Água mineral" data-preco="3">Água mineral - R$ 3,00</option>
+                <option value="Limonada" data-preco="6">Limonada - R$ 6,00</option>
+            </select>
+
+            <fieldset id="grupo-entrega">
+                <legend>Entrega *</legend>
+                <label><input type="radio" name="entrega" value="Retirada"> Retirada no balcão</label>
+                <label><input type="radio" name="entrega" value="Delivery"> Delivery</label>
+            </fieldset>
+
+            <label for="horario">Horário *</label>
+            <input type="time" id="horario" name="horario">
+
+            <label for="observacao">Observação:</label>
+            <textarea id="observacao" name="observacao" placeholder="Digite sua observação aqui...."></textarea>
+
+            <p id="preco-previa">Prévia: R$ 0,00</p>
+
+            <div id="mensagens" aria-live="polite"></div>
+
+            <button type="submit" id="btn-adicionar">Adicionar pedido</button>
+            <button type="reset" id="btn-limpar">Limpar</button>
+        </form>
+    </section>
+
+    <section class="formulario">
+        <h2>Pedidos Registrados</h2>
+        <div id="lista-pedidos">
+            <p>Nenhum pedido registrado.</p>
+        </div>
+    </section>
+</main>
+
+<script>
+    const formPedido = document.getElementById("form-pedido");
+    const inputNome = document.getElementById("nome");
+    const inputTelefone = document.getElementById("telefone");
+    const selectLanche = document.getElementById("lanche");
+    const inputQuantidade = document.getElementById("quantidade");
+    const selectBebida = document.getElementById("bebida");
+    const grupoEntrega = document.getElementById("grupo-entrega");
+    const inputHorario = document.getElementById("horario");
+    const textareaObservacao = document.getElementById("observacao");
+    const precoPrevia = document.getElementById("preco-previa");
+    const divMensagens = document.getElementById("mensagens");
+    const btnLimpar = document.getElementById("btn-limpar");
+
+    function formatarMoeda(valor) {
+        return "R$ " + valor.toFixed(2).replace(".", ",");
+    }
+
+    function obterRadioMarcado(nomeGrupo) {
+        const opcoes = document.querySelectorAll('input[name="' + nomeGrupo + '"]');
+        for (const opcao of opcoes) {
+            if (opcao.checked) {
+                return opcao;
+            }
+        }
+        return null;
+    }
+
+    function obterAdicionais() {
+        const marcados = document.querySelectorAll('input[name="adicional"]:checked');
+        const nomes = [];
+        let soma = 0;
+
+     ]   marcados.forEach(function (item) {
+            nomes.push(item.value);
+            soma = soma + Number(item.dataset.preco);
+        });
+
+        return { nomes: nomes, soma: soma };
+    }
+
+    function calcularSubtotal() {
+        const opcaoLanche = selectLanche.options[selectLanche.selectedIndex];
+        const precoLanche = opcaoLanche && opcaoLanche.value !== "" ? Number(opcaoLanche.dataset.preco) : 0;
+
+        const adicionais = obterAdicionais();
+
+        const opcaoBebida = selectBebida.options[selectBebida.selectedIndex];
+        const precoBebida = opcaoBebida ? Number(opcaoBebida.dataset.preco) : 0;
+
+        let quantidade = parseInt(inputQuantidade.value, 10);
+        if (isNaN(quantidade) || quantidade < 1) {
+            quantidade = 1;
+        }
+
+        return ((precoLanche + adicionais.soma) * quantidade) + precoBebida;
+    }
+
+    function atualizarPrevia() {
+        const subtotal = calcularSubtotal();
+        precoPrevia.textContent = "Prévia: " + formatarMoeda(subtotal);
+    }
+
+    formPedido.addEventListener("change", atualizarPrevia);
+    inputQuantidade.addEventListener("input", atualizarPrevia);
+
+    function limparMensagensEDestaques() {
+        while (divMensagens.firstChild) {
+            divMensagens.removeChild(divMensagens.firstChild);
+        }
+
+        const destacados = document.querySelectorAll(".erro");
+        destacados.forEach(function (elemento) {
+            elemento.classList.remove("erro");
+        });
+    }
+
+    function adicionarMensagem(texto, classe) {
+        const p = document.createElement("p");
+        p.className = classe;
+        p.textContent = texto;
+        divMensagens.appendChild(p);
+    }
+
+    function validarFormulario(entrega) {
+        limparMensagensEDestaques();
+        let valido = true;
+
+        if (inputNome.value.trim() === "") {
+            adicionarMensagem("Informe o nome do cliente.", "mensagem-erro");
+            inputNome.classList.add("erro");
+            valido = false;
+        }
+
+        if (selectLanche.value === "") {
+            adicionarMensagem("Selecione uma opção de pratinho.", "mensagem-erro");
+            selectLanche.classList.add("erro");
+            valido = false;
+        }
+
+        if (!entrega) {
+            adicionarMensagem("Selecione Retirada ou Delivery.", "mensagem-erro");
+            grupoEntrega.classList.add("erro");
+            valido = false;
+        }
+
+        if (inputHorario.value === "") {
+            adicionarMensagem("Informe o horário do pedido.", "mensagem-erro");
+            inputHorario.classList.add("erro");
+            valido = false;
+        }
+
+        return valido;
+    }
+
+    function resetarFormulario(manterMensagemSucesso) {
+        formPedido.reset();
+        if (!manterMensagemSucesso) {
+            limparMensagensEDestaques();
+        }
+        atualizarPrevia();
+        inputNome.focus();
+    }
+
+    btnLimpar.addEventListener("click", function () {
+        setTimeout(function () {
+            limparMensagensEDestaques();
+            atualizarPrevia();
+            inputNome.focus();
+        }, 0);
+    });
+
+    formPedido.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+
+        const entrega = obterRadioMarcado("entrega");
+
+        if (!validarFormulario(entrega)) {
+            return;
+        }
+
+        const opcaoLanche = selectLanche.options[selectLanche.selectedIndex];
+        const subtotal = calcularSubtotal();
+        const nomeCliente = inputNome.value.trim();
+
+        resetarFormulario(true);
+        adicionarMensagem(
+            "Pedido de " + nomeCliente + " (" + opcaoLanche.value + " — " + formatarMoeda(subtotal) + ") registrado com sucesso!",
+            "mensagem-sucesso"
+        );
+        
+    });
+
+    const listaPedidos = document.getElementById("lista-pedidos");
+    let numeroPedido = 1;
+
+    formPedido.addEventListener("submit", function (evento) {
+
+    evento.preventDefault();
+
+    const entrega = obterRadioMarcado("entrega");
+
+    if (!validarFormulario(entrega)) {
+        return;
+    }
+
+    // Capturar dados
+    const nome = inputNome.value.trim();
+    const telefone = inputTelefone.value;
+    const prato = selectLanche.value;
+    const quantidade = Number(inputQuantidade.value);
+    const adicionais = obterAdicionais();
+    const bebida = selectBebida.value;
+    const horario = inputHorario.value;
+    const observacao = textareaObservacao.value;
+    const tipoEntrega = entrega.value;
+    const total = calcularSubtotal();
+
+    // Criar pedido
+    const pedido = document.createElement("div");
+    pedido.className = "pedido-card";
+
+    function adicionarTexto(texto, classe = "") {
+        const p = document.createElement("p");
+        p.textContent = texto;
+        if (classe) p.className = classe;
+        pedido.appendChild(p);
+    }
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = "Pedido Nº " + numeroPedido;
+    pedido.appendChild(titulo);
+
+    adicionarTexto("Cliente: " + nome);
+    adicionarTexto("Telefone: " + telefone);
+    adicionarTexto("Prato: " + prato);
+    adicionarTexto("Quantidade: " + quantidade);
+    adicionarTexto("Adicionais: " +
+        (adicionais.nomes.join(", ") || "Nenhum"));
+    adicionarTexto("Bebida: " + bebida);
+    adicionarTexto("Entrega: " + tipoEntrega);
+    adicionarTexto("Horário: " + horario);
+
+    adicionarTexto(
+        "Observação: " + (observacao || "Nenhuma"),
+        "observacao-pedido"
+    );
+
+    adicionarTexto("TOTAL: " + formatarMoeda(total));
+
+    // Botão excluir
+    const excluir = document.createElement("button");
+    excluir.textContent = "Excluir pedido";
+    excluir.className = "btn-excluir";
+
+    excluir.addEventListener("click", function () {
+        pedido.remove();
+
+        if (listaPedidos.children.length === 0) {
+            listaPedidos.textContent = "Nenhum pedido registrado.";
+        }
+    });
+
+    pedido.appendChild(excluir);
+
+    // Adicionar na lista
+    if (listaPedidos.textContent === "Nenhum pedido registrado.") {
+        listaPedidos.innerHTML = "";
+    }
+
+    listaPedidos.appendChild(pedido);
+
+    numeroPedido++;
+
+    // Limpar formulário
+    resetarFormulario(true);
+
+    // Mensagem de sucesso
+    adicionarMensagem(
+        "Pedido registrado com sucesso!",
+        "mensagem-sucesso"
+    );
+
+});
+
+</script>
+</body>
+</html>
